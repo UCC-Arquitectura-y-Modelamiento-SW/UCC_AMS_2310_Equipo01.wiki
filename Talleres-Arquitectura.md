@@ -39,7 +39,7 @@ Utilizar el comando docker run, en este caso crearemos un container con Ubuntu 1
 
 Al ser creado el container creara un id único, el cual puedes obtener cuando se coloca el nuevo prompt, al terminar de ejecutar el comando anterior, verás algo como:
 
-`**root@e6b272bfcbc2:/#**`
+**`root@e6b272bfcbc2:/#`**
 
 ![image](https://user-images.githubusercontent.com/127350584/227656716-07b39732-fcad-4992-b8d1-5ce15eea4175.png)
 
