@@ -93,7 +93,7 @@ otras imágenes o containers. Puedes comprabar que ya no exista con el comando:
 
 # Taller 2: Acceso público de containers
 
-## # Paso 1: Crear container y exponer los puertos
+## Paso 1: Crear container y exponer los puertos
 
 Luego de haber ingresado a tu máquina virtual con Docker instalado, ejecutar el siguiente comando para crear una máquina virtual con Ubuntu:18.04
 
