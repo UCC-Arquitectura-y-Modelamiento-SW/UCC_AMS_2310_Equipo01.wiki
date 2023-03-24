@@ -157,5 +157,63 @@ En algunos casos, como prueba local podrás acceder al IP del container, ya sea 
 
 # Taller 3: Creación de imágenes de containers con Dockerfiles
 
+## Paso 1: Crear el archivo Dockerfile e index.html
+
+Primero debes crear el archivo llamado "Dockerfile" con el siguiente contenido:
+
+![image](https://user-images.githubusercontent.com/127350584/227659771-71358e21-4a24-4877-a703-e4ce7fe1a9df.png)
+
+Seguidamente debes crear el archivo "index.html" con una línea de texto
+
+![image](https://user-images.githubusercontent.com/127350584/227659801-30102395-48ff-40ea-8e12-adcefef97005.png)
+
+## Paso 2: Construir imagen y subirla a DockerHub para que sea pública
+
+Primero nos logueamos con docker login, ingresando nuestro usuario y contraseña creados en el DockerHub:
+
+**`docker login`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659847-0f85b30d-a01f-4da1-acc8-c101608025eb.png)
+
+Luego ejecutamos como root el comando docker build para construir la imagen, en esta caso si utilizamos docker images nos mostrará que se acaba de 
+crear una imagen llamada apache, si deseamos borrarla y no esta en uso podemos utilizar el comando docker rmi, si esta en uso debemos borrar los containers asociados a esa imagen:
+
+**`docker build -t apache .`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659918-70cdbe96-ba41-4373-b094-f3a6c6b7a608.png)
+
+Luego tagueamos la imagen local apache con nuestro usuario y el repositorio llamado apache(usuarioDockerHub/apache):
+
+**`docker tag apache usuarioDockerHub/apache`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659969-5aa59a30-fbe1-40e9-8e05-610175be25ea.png)
+
+Ahora subimos la imagen al repositorio
+
+**`docker push usuarioDockerHub/apache`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660018-9f879b4b-1446-4c90-a5e9-a7f9cbee2718.png)
+
+Si deseas puedes usar el script build.sh dandole permisos de ejecución al mismo, ejecutandoló y mandando de parámetro el nombre del usuario del DockerHub(Debes estar en la carpeta del Dockerfile)
+
+![image](https://user-images.githubusercontent.com/127350584/227660086-c044c006-4764-4d7d-acfd-6e846e698c9c.png)
+
+## Paso 3: Utiliza la imagen creada
+
+En dado caso la imagen sea privada debes de logearte con el usuario correspondiente para poder descargarla. Para poder usarla ejecutarás el siguiente comando:
+
+**`docker run -it -d -p 8888:80 --name=apacheNuevousuarioDockerHub/apache`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660200-abf37e93-cc95-4d33-a881-fa4512fa0fef.png)
+
+## Paso 4: Monitoreo
+
+Para monitorear tu container puedes ejecutar el siguiente comando:
+
+**`docker stats apacheNuevo`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660243-c49d9ef2-8b5d-45d3-b66e-5db2c397fdf4.png)
+
+# Taller 4: Uso de Docker Compose
 
 
