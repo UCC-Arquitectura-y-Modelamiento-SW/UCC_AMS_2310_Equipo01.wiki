@@ -8,3 +8,11 @@ Ejecuta como root o con permisos de root el siguiente comando, para actualizar l
 **`apt-get update`**
 
 ![image](https://user-images.githubusercontent.com/127350584/227655229-a8619666-7376-4a13-95d6-466ddbe6a4d8.png)
+
+Luego ejecuta el siguiente comando para instalar Docker
+
+**`apt-get install docker.io`**
+
+![image](https://user-images.githubusercontent.com/127350584/227655579-54a100f7-db44-480b-bb9e-d941e87d15dc.png)
+
+
