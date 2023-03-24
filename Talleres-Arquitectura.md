@@ -91,6 +91,7 @@ otras imágenes o containers. Puedes comprabar que ya no exista con el comando:
 
 ![image](https://user-images.githubusercontent.com/127350584/227657121-470ce698-ee16-4dde-9ac3-c7e57bec304c.png)
 
+# Taller 2: Acceso público de containers
 
 
 
