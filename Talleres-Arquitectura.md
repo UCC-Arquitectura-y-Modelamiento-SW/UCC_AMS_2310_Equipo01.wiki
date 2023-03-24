@@ -216,4 +216,49 @@ Para monitorear tu container puedes ejecutar el siguiente comando:
 
 # Taller 4: Uso de Docker Compose
 
+## Paso 1: Descargar Docker Compose e instalarlo
+
+**`apt install Docker-compose`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660534-c2aa3892-dd48-4080-9a28-d09ae61ad17e.png)
+
+Ahora para probar que podemos accederlo ejecutamos:
+
+**`docker-compose –version`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660561-d8a386d2-c984-4b02-aa49-6196444e6b21.png)
+
+## Paso 2: Crear el archivo docker-compose.yml para agrupar microservicios
+
+Puedes crear un archivo llamado docker-compose.yml en tu ruta actual con el siguiente contenido:
+
+![image](https://user-images.githubusercontent.com/127350584/227660599-2e8f4794-a3ff-439d-8d75-fb779ed8cae4.png)
+
+Este archivo crea 2 containers, uno con el servidor web nginx y otro con una base de datos nosql clave valor redis, nginx se expone en el puerto local 8000 redireccionandolo al puerto 80 del container.
+
+## Paso 3: Administrar los microservicios con Docker Compose
+
+Dentro de la carpeta que contiene le archivo docker-compose.yml ejecutamos:
+
+**`docker-compose up -d`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660654-e61f14f9-2b9a-4da8-95a1-49b966277678.png)
+
+Este comando creara estos 2 containers en modo detach es decir en segundo plano, para poder ejecutar otros comandos para verificar si fueron creados exitosamente, para esto ejecuta:
+
+**`docker-compose ps`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660683-99417153-0864-41c4-9d7b-64ad8a193aea.png)
+
+Ahora bien si deseas detener estos containers, debes de ejecutar el siguiente comando:
+
+**`docker-compose stop`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660733-a35fbfad-ed47-4203-a7a3-be9cdc59a6e4.png)
+
+Si deseas detener y borrar todo ejecuta:
+
+**`docker-compose down`**
+
+![image](https://user-images.githubusercontent.com/127350584/227660777-de3d1950-587c-4bad-a65a-66b12efd5c39.png)
 
