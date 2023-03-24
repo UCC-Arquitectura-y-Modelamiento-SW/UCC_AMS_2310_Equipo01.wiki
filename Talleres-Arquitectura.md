@@ -93,5 +93,69 @@ otras imágenes o containers. Puedes comprabar que ya no exista con el comando:
 
 # Taller 2: Acceso público de containers
 
+## # Paso 1: Crear container y exponer los puertos
+
+Luego de haber ingresado a tu máquina virtual con Docker instalado, ejecutar el siguiente comando para crear una máquina virtual con Ubuntu:18.04
+
+**`docker run -it -d -p 8001:80 --name=apache ubuntu:18.04 /bin/bash`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659092-1eeca1eb-9a20-4449-9bfe-509d2285c380.png)
+
+## Paso 2: Acceder al container que está en segundo plano
+
+Para acceder al container debes de ejecutar el comando:
+
+**`docker exec -it apache /bin/bash`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659132-00bae247-90c2-4e5d-b0d4-9e68646f764a.png)
+
+Luego de ingresar al container actualiza el repositorio de ubuntu:
+
+**`apt-get update`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659166-0e49d59d-e343-48af-a818-1c6cb8adbf74.png)
+
+Luego instala Apache con el siguiente comando:
+
+**`apt-get install apache2`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659220-06c91fb8-075f-4abb-9f8b-8651b06205ac.png)
+
+Luego inicia apache con el comando
+
+**`/etc/init.d/apache2 start`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659254-98af4c33-ed87-4e5e-9ddb-7ce5351ce1d8.png)
+
+Luego ejecuta exit para salir del container
+
+**`exit`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659279-6d48e307-d337-4c6e-a95b-3c49216d70e0.png)
+
+## Paso 3: Accede al sitio localizado enlazado al container
+
+Para esto debes de obtener el ip de tu máquina virtual, en este caso el IP público, dependiendo del proveedor puedes verlo con el comando, podría ser la interfaz eth0 en algunos casos:
+
+**`ifconfig -a`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659329-10c84d88-c784-4724-9775-e2eb57ddb16f.png)
+
+buscar el IP público o bien con el IP público asignado por tu proveedor de la nube, solo debes acceder desde el navegador como
+
+**`http://IP:PORT`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659379-c167a7b9-39f7-4793-ba7b-1754f6b78f33.png)
+
+## Paso 4: Ver IP del container
+
+En algunos casos, como prueba local podrás acceder al IP del container, ya sea desde adentro del mismo con ifconfig o bien con el comando docker en otra consola ejecutando:
+
+**`docker inspect apache | grep IPAddres`**
+
+![image](https://user-images.githubusercontent.com/127350584/227659437-35d93511-d25d-42a5-8b9b-ceed8b5ad530.png)
+
+# Taller 3: Creación de imágenes de containers con Dockerfiles
+
 
 
