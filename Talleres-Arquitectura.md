@@ -29,5 +29,15 @@ Para bajar una imagen utilizamos el comando docker pull, en este caso bajaremos 
 
 ![image](https://user-images.githubusercontent.com/127350584/227656083-9cb8d011-9f4f-4949-94a0-5241c1da4dc5.png)
 
+## Paso 3: Crear container con Docker y administrarlo
+
+Utilizar el comando docker run, en este caso crearemos un container con Ubuntu 18.04 y ejecutaremos dentro el comando /bin/bash, el cual es una consola o terminal, nótese que al terminar la ejecución del /bin/bash con exit, el comando con el que fue creado el container termina su ejecución y el container es finalizado con el estado exit(0), finalizado más no eliminado
+
+**`docker run -it ubuntu:18.04 /bin/bash`**
+
+![image](https://user-images.githubusercontent.com/127350584/227656541-04588270-167e-4279-9875-34b9c29d0c3c.png)
+
+
+
 
 
