@@ -21,5 +21,13 @@ Luego iniciar el servicio si esta apagado con:
 
 ![image](https://user-images.githubusercontent.com/127350584/227655774-8e1cfde5-950c-427b-9ceb-d05743131f5e.png)
 
+## Paso 2: Bajar imágenes del repositorio de Docker en específico la de Ubuntu 18.04
+
+Para bajar una imagen utilizamos el comando docker pull, en este caso bajaremos la imagen de Ubuntu 18.04 para esto ejecutamos el comando:
+
+**`docker pull ubuntu:18.04`**
+
+![image](https://user-images.githubusercontent.com/127350584/227656083-9cb8d011-9f4f-4949-94a0-5241c1da4dc5.png)
+
 
 
